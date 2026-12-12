@@ -1,0 +1,214 @@
+:root {
+  --color-bg-page: hsl(225, 100%, 94%);
+  --color-primary: hsl(245, 75%, 52%);
+  --color-bg-plan: hsl(225, 100%, 98%);
+  --color-text-muted: hsl(224, 23%, 55%);
+  --color-text-dark: hsl(223, 47%, 23%);
+  --color-white: hsl(0, 0%, 100%);
+  --font-main: "Red Hat Display", sans-serif;
+  --fs-body: 1rem;
+  --color-primary-hover: hsl(245, 83%, 68%);
+  --shadow-card: 0 40px 40px -20px hsla(228, 87%, 40%, 0.15);
+  --shadow-btn: 0 20px 20px hsla(245, 75%, 52%, 0.19);
+  --radius-card: 1.25rem;
+  --radius-element: 0.6875rem;
+  --link-clr: hsl(325, 100%, 65%);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  flex-direction: column;
+  min-block-size: 100vh;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: var(--color-bg-page);
+  background-image: url(./images/pattern-background-mobile.svg);
+}
+
+main {
+  margin: auto;
+  inline-size: 100%;
+  padding-inline: 1.5rem;
+}
+
+.summary-card {
+  max-inline-size: min(100%, 20.4375rem);
+  background-color: var(--color-white);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-inline: auto;
+}
+
+.image-card {
+  max-inline-size: 100%;
+  display: block;
+}
+
+.summary-card__content {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.summary-card__title {
+  font-size: 1.375rem;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--color-text-dark);
+}
+
+.summary-card__description {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-block-end: 0.5rem;
+}
+
+.summary-card__plan {
+  display: flex;
+  border-radius: var(--radius-element);
+  gap: 1.25rem;
+  padding: 1rem;
+  background-color: var(--color-bg-plan);
+  align-items: center;
+}
+
+.summary-card__plan-icon {
+  flex-shrink: 0;
+}
+
+.summary-card__plan-info {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.summary-card__plan-title {
+  color: var(--color-text-dark);
+  line-height: 1.35;
+  font-weight: 900;
+  font-size: 0.875rem;
+}
+
+.summary-card__price {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.summary-card__change-btn {
+  text-decoration: underline;
+  color: var(--color-primary);
+  border: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: none;
+  margin-inline-start: auto;
+}
+
+.summary-card__change-btn:hover,
+.summary-card__change-btn:focus-visible {
+  color: var(--color-primary-hover);
+  text-decoration: none;
+}
+
+.summary-card__payment-btn {
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  border: none;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-element);
+  padding: 0.9375rem;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  margin-block-start: 0.5rem;
+}
+
+.summary-card__payment-btn:hover,
+.summary-card__payment-btn:focus-visible {
+  background-color: var(--color-primary-hover);
+}
+
+.summary-card__cancel-btn {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text-muted);
+  border: none;
+  background: none;
+  cursor: pointer;
+  margin-inline: auto;
+  margin-block-start: 0.5rem;
+}
+
+.summary-card__cancel-btn:hover,
+.summary-card__cancel-btn:focus-visible {
+  color: var(--color-text-dark);
+}
+
+.attribution {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.attribution a {
+  color: var(--link-clr);
+}
+
+@media (min-width: 49rem) {
+  body {
+    background-image: url(./images/pattern-background-desktop.svg);
+  }
+
+  .summary-card {
+    max-inline-size: 28.125rem;
+  }
+
+  .summary-card__content {
+    padding: 2.8125rem;
+    gap: 1.25rem;
+  }
+
+  .summary-card__title {
+    font-size: 1.75rem;
+  }
+
+  .summary-card__description {
+    font-size: var(--fs-body);
+  }
+
+  .summary-card__plan {
+    padding: 1.5rem;
+  }
+
+  .summary-card__plan-title {
+    font-size: var(--fs-body);
+  }
+
+  .summary-card__price {
+    font-size: var(--fs-body);
+  }
+
+  .summary-card__change-btn {
+    font-size: 0.875rem;
+  }
+}
